@@ -1,7 +1,7 @@
 # url-shortener
 URL shortener developed as part of a university DevOps group project using Flask, SQLite, Docker and GitLab CI/CD.
 
-##My Contribution
+## My Contribution
 This application was developed collaboratively as part of the second-year DevOps module at Dublin City University.
 
 My primary responsibilities included:
