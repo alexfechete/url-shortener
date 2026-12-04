@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}All URLs{% endblock %}
+{% block content %}
+   <h1>All URLs</h1>
+   <p>{{ stats.total_urls }} URLs, {{ stats.total_hits }} total hits</p>
+
+   {% if urls %}
+   <table>
+      <tr><th>Code</th><th>Destination</th><th>Hits</th><th>Change destination</th><th></th></tr>
+      {% for u in urls %}
+      <tr>
+         <td><a href="{{ url_for('redirect_url', short_url=u.short_url) }}" target="_blank">{{ u.short_url }}</a></td>
+         <td>{{ u.long_url }}</td>
+         <td>{{ u.hits }}</td>
+         <td>
+            <form method="POST" action="{{ url_for('update_url_page', code=u.short_url) }}">
+               <input type="text" name="url" value="{{ u.long_url }}" required>
+               <button type="submit">Update</button>
+            </form>
+         </td>
+         <td>
+            <form method="POST" action="{{ url_for('delete_url_page', code=u.short_url) }}"
+                  onsubmit="return confirm('Delete {{ u.short_url }}?')">
+               <button type="submit">Delete</button>
+            </form>
+         </td>
+      </tr>
+      {% endfor %}
+   </table>
+   {% else %}
+   <p>No URLs yet.</p>
+   {% endif %}
+
+   <p>
+      {% if offset > 0 %}
+      <a href="{{ url_for('list_urls_page', limit=limit, offset=[offset - limit, 0]|max) }}">&larr; Previous</a>
+      {% endif %}
+      {% if offset + limit < stats.total_urls %}
+      <a href="{{ url_for('list_urls_page', limit=limit, offset=offset + limit) }}">Next &rarr;</a>
+      {% endif %}
+   </p>
+{% endblock %}

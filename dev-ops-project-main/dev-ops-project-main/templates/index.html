@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+   <h1>{{ 'Resolve URL' if mode == 'resolve' else 'URL Shortener' }}</h1>
+
+   <form method="GET" action="{{ url_for('index') }}">
+      <button type="submit" name="mode" value="{{ 'shorten' if mode == 'resolve' else 'resolve' }}">
+         {{ 'Switch to Shorten mode' if mode == 'resolve' else 'Switch to Resolve mode' }}
+      </button>
+   </form>
+
+   <form method="POST" action="{{ url_for('index') }}">
+      <input type="hidden" name="mode" value="{{ mode }}">
+      <input type="text" name="url" placeholder="{{ 'Enter the short URL or code' if mode == 'resolve' else 'Enter the long URL' }}" value="{{ value or '' }}" required>
+      {% if mode == 'shorten' %}
+      <input type="text" name="code" placeholder="Custom code (optional)" maxlength="32" value="{{ custom or '' }}">
+      {% endif %}
+      <button type="submit">
+         {{ 'Resolve me' if mode == 'resolve' else 'Shorten me' }}
+      </button>
+   </form>
+
+   {% if short_url %}
+   <p>Your short URL: <a href="{{ short_url }}" target="_blank">{{ short_url }}</a></p>
+   {% endif %}
+
+   {% if resolved_url %}
+   <p>Original URL: <a href="{{ resolved_url }}" target="_blank" rel="noopener noreferrer">{{ resolved_url }}</a></p>
+   {% endif %}
+
+   {% if error %}
+   <p class="error">{{ error }}</p>
+   {% endif %}
+{% endblock %}
