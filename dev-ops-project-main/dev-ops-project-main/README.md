@@ -7,11 +7,11 @@ who use a short code, and keeps track of how often each link is used.
 
 | Name | Student ID | Email | Role |
 | --- | --- | --- | --- |
-| Oisin Heneghan | A00065274 | oisin.heneghan2@mail.dcu.ie | Automation |
-| Rory Costigan  | A00061248 | rory.costigan2@mail.dcu.ie | App |
-| Alexandru Fechete | A00081437 | alexandru.fechete2@mail.dcu.ie | Tests-CI |
-| Conor Crutchley | A00078834 | conor.crutchley2@mail.dcu.ie | Containers |
-| Victor Olariu  |  A00083656 | victor.olariu2@mail.dcu.ie | Docs/demo |
+|  | | | Automation |
+|  | | | App |
+| Alexandru Fechete | | | Tests-CI |
+| | | | Containers |
+|  |  | | Docs/demo |
 
 ## MVP (minimum viable product)
 
@@ -136,24 +136,3 @@ Makefile             build / test / run / clean commands
 .gitlab-ci.yml       GitLab CI pipeline
 ```
 
-## Who did what
-
-| Member | Role | Contributions | Merge requests |
-| --- | --- | --- | --- |
-| Rory Costigan | App | Initial repo structure, Flask URL shortener prototype, SQLite storage, URL validation and collision handling, hit counter, refactor into services.py and db.py, JSON API, All URLs page with update/delete, custom codes, host="0.0.0.0" fix for Docker | feature/url-prototype, feature/prevent_database_collisions, feature/add_url_hit_count, feature/resolve_urls, feature/add_api, feature/expand_api_features_to_UI |
-| Alexandru Fechete | Tests/CI | pytest test suite, GitLab CI pipeline, `.gitignore`, tests for 400, health and hit counts, API tests and shared fixtures in conftest.py (31 tests in total) | feature/tests-ci, feature/add_url_hit_count, feature/complete-tests, feature/api-tests-after-refactor |
-| Oisin Heneghan | Automation | Makefile (`build`, `test`, `run`, `clean`), Docker Compose file | feature/makefile-automation, feature/containers |
-| Conor Crutchley | Containers | Dockerfile and `.dockerignore` for the Flask API | feature/containers |
-| Victor Olariu | Docs/Demo | README (MVP, workflow, contributions), `/health` endpoint with tests, DEMO.md | feature/readme-mvp, feature/health, feature/readme-contributions, feature/readme-final, feature/demo-script |
-
-## AI use
-
-As required by the module brief, each member lists the AI tools they used and what for.
-
-| Member | Tools | Used for |
-| --- | --- | --- |
-| Rory Costigan | Claude, ChatGPT | Basic SQL database, using libaries such as urllib.parse & context lib to cover edge cases, basic CSS for web app, bug fixing API erros for new features, walking me through how to then expand those API features to the web app, help with general flask syntax / features, debugging|
-| Alexandru Fechete | Claude, ChatGPT | Assisting with developing and refactoring pytest test cases, including shared fixtures, parametrization and edge-case validation, reviewing test assertions and debugging failures, troubleshooting GitLab CI and Docker runner issues, and improving testing documentation |
-| Oisin Heneghan | Claude | Provided a checklist and test cases so I could safely run my code before committing |
-| Conor Crutchley | Claude | Used to help guide me with Docker and .dockerignore, and I used it to check my work and correct me where I went wrong |
-| Victor Olariu | Claude | Used as a tutor to explain Git, Flask, Docker and HTTP status codes, and to help with setup (installing Git and Make). Wrote the `/health` endpoint and tests myself with step-by-step guidance. Claude helped with drafting some parts of the README (MVP, contributions, build/test/run) and the demo script which I reviewed, edited and checked against the project. |
